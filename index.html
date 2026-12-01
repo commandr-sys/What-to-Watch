@@ -765,7 +765,7 @@
       });
 
       document.getElementById("shareBtn").addEventListener("click", async () => {
-        const shareText = "Join my What to Watch wheel! Open https://51ecf0e3f.codepen.dev and tap the Room button to enter code: " + roomId;
+        const shareText = "Join my What to Watch wheel! Open https://commandr-sys.github.io/What-to-Watch/](https://commandr-sys.github.io/What-to-Watch/ and tap the Room button to enter code: " + roomId;
         try {
           await navigator.clipboard.writeText(shareText);
           showToast("Copied link + Room Code (" + roomId + ")!");
