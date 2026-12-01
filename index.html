@@ -4,6 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What to Watch — Live Spin Wheel</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="What to Watch" />
+  <meta name="theme-color" content="#0f1117" />
+  <link id="app-icon" rel="icon" type="image/png" />
+  <link id="apple-icon" rel="apple-touch-icon" />
+  <script>
+    (function () {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const g = c.getContext("2d");
+
+      // Rounded dark background
+      g.fillStyle = "#181c26";
+      g.fillRect(0, 0, 512, 512);
+
+      // Colorful spin wheel
+      const colors = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"];
+      const cx = 256, cy = 268, r = 185;
+      const step = (Math.PI * 2) / colors.length;
+      colors.forEach((col, i) => {
+        g.beginPath();
+        g.moveTo(cx, cy);
+        g.arc(cx, cy, r, i * step, (i + 1) * step);
+        g.closePath();
+        g.fillStyle = col;
+        g.fill();
+        g.lineWidth = 5;
+        g.strokeStyle = "#0f1117";
+        g.stroke();
+      });
+
+      // Outer ring & center hub
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.lineWidth = 12;
+      g.strokeStyle = "#2e3548";
+      g.stroke();
+
+      g.beginPath();
+      g.arc(cx, cy, 44, 0, Math.PI * 2);
+      g.fillStyle = "#181c26";
+      g.fill();
+      g.lineWidth = 8;
+      g.strokeStyle = "#f59e0b";
+      g.stroke();
+
+      // Top gold pointer triangle
+      g.beginPath();
+      g.moveTo(256, 102);
+      g.lineTo(226, 48);
+      g.lineTo(286, 48);
+      g.closePath();
+      g.fillStyle = "#f59e0b";
+      g.fill();
+
+      const pngUrl = c.toDataURL("image/png");
+      document.getElementById("app-icon").href = pngUrl;
+      document.getElementById("apple-icon").href = pngUrl;
+    })();
+  </script>
   <style>
     :root {
       --bg: #0f1117;
