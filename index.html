@@ -388,12 +388,18 @@
       };
 
       const DEFAULT_SHOWS = [
-        "Severance",
-        "The Bear",
-        "Stranger Things",
-        "The Last of Us",
-        "Shrinking",
-        "Fallout"
+        "Criminal Minds",
+        "Justified",
+        "Terminal List",
+        "Lord of the Rings",
+        "Bosch",
+        "Boston Blue",
+        "CIA",
+        "Crystal Lake",
+        "Tulsa King",
+        "Paradise",
+        "Rainmaker",
+        "Neagley"
       ];
 
       const SLICE_COLORS = [
@@ -410,6 +416,14 @@
         try { window.localStorage.setItem(key, val); } catch (e) {}
       }
 
+      function syncRoomToUrl(rId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("room", rId);
+          window.history.replaceState({}, "", url.toString());
+        } catch (e) {}
+      }
+
       function getInitialRoomId() {
         try {
           const params = new URLSearchParams(window.location.search);
@@ -421,10 +435,14 @@
         } catch (e) {}
 
         const savedRoom = safeGetStorage("wtw_last_room");
-        if (savedRoom) return savedRoom;
+        if (savedRoom) {
+          syncRoomToUrl(savedRoom);
+          return savedRoom;
+        }
 
         const generated = Math.random().toString(36).substring(2, 8).toUpperCase();
         safeSetStorage("wtw_last_room", generated);
+        syncRoomToUrl(generated);
         return generated;
       }
 
@@ -590,6 +608,10 @@
               saveLocalShows(targetRoomId, shows);
               renderAll();
             } else {
+              const initialList = loadLocalShows(targetRoomId);
+              shows = initialList;
+              saveLocalShows(targetRoomId, shows);
+              renderAll();
               docRef.set({ shows: shows, updatedAt: Date.now() }).catch(() => {});
             }
           },
@@ -758,6 +780,7 @@
         roomId = cleaned;
         roomBtn.textContent = roomId;
         safeSetStorage("wtw_last_room", roomId);
+        syncRoomToUrl(roomId);
         shows = loadLocalShows(roomId);
         renderAll();
         subscribeToRoom(roomId);
@@ -765,7 +788,8 @@
       });
 
       document.getElementById("shareBtn").addEventListener("click", async () => {
-        const shareText = "Join my What to Watch wheel! Open https://commandr-sys.github.io/What-to-Watch/](https://commandr-sys.github.io/What-to-Watch/ and tap the Room button to enter code: " + roomId;
+        const shareUrl = "https://commandr-sys.github.io/What-to-Watch/?room=" + roomId;
+        const shareText = "Join my What to Watch wheel! Open " + shareUrl + " (Room code: " + roomId + ")";
         try {
           await navigator.clipboard.writeText(shareText);
           showToast("Copied link + Room Code (" + roomId + ")!");
